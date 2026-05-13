@@ -1,0 +1,94 @@
+{
+  "hello": {
+    "phonetic": "/həˈloʊ/",
+    "entries": [
+      { "pos": "exclamation", "definitions": [
+        { "text": "Used as a greeting or to begin a phone conversation.", "example": "Hello, how are you doing today?" }
+      ]},
+      { "pos": "noun", "definitions": [
+        { "text": "An utterance of \"hello\"; a greeting.", "example": "She gave a cheerful hello to everyone in the room." }
+      ]}
+    ],
+    "synonyms": ["hi", "greetings", "howdy", "hey", "salutations"],
+    "antonyms": ["goodbye", "farewell", "bye"]
+  },
+  "beautiful": {
+    "phonetic": "/ˈbjuːtɪfʊl/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Pleasing the senses or mind aesthetically.", "example": "The sunset was absolutely beautiful." },
+        { "text": "Of a very high standard; excellent.", "example": "She plays beautiful piano." }
+      ]}
+    ],
+    "synonyms": ["gorgeous", "lovely", "stunning", "attractive", "pretty", "elegant", "radiant"],
+    "antonyms": ["ugly", "hideous", "unattractive", "plain"]
+  },
+  "quick": {
+    "phonetic": "/kwɪk/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Moving fast or doing something in a short time.", "example": "He was quick to point out the mistake." },
+        { "text": "Lasting or taking a short time.", "example": "We had a quick lunch before the meeting." }
+      ]},
+      { "pos": "adverb", "definitions": [
+        { "text": "At a fast rate; quickly.", "example": "Come quick, there's something you need to see!" }
+      ]}
+    ],
+    "synonyms": ["fast", "swift", "rapid", "speedy", "hasty", "prompt", "brisk", "nimble"],
+    "antonyms": ["slow", "sluggish", "leisurely", "gradual"]
+  },
+  "happy": {
+    "phonetic": "/ˈhæpi/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Feeling or showing pleasure or contentment.", "example": "She was happy to see her old friend." },
+        { "text": "Fortunate and convenient.", "example": "A happy coincidence brought them together." }
+      ]}
+    ],
+    "synonyms": ["joyful", "cheerful", "content", "pleased", "delighted", "elated", "glad"],
+    "antonyms": ["sad", "unhappy", "miserable", "depressed", "gloomy"]
+  },
+  "strong": {
+    "phonetic": "/strɒŋ/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Having the power to move heavy weights or perform physically demanding tasks.", "example": "He was strong enough to lift the heavy box." },
+        { "text": "Able to withstand force, pressure, or wear.", "example": "The bridge was built with strong materials." },
+        { "text": "Very intense or concentrated.", "example": "The coffee had a very strong flavour." }
+      ]}
+    ],
+    "synonyms": ["powerful", "mighty", "sturdy", "robust", "tough", "vigorous", "muscular"],
+    "antonyms": ["weak", "feeble", "frail", "fragile", "delicate"]
+  },
+  "good": {
+    "phonetic": "/ɡʊd/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "To be desired or approved of.", "example": "It's good that they finally arrived." },
+        { "text": "Having the required qualities; of a high standard.", "example": "A good quality product." }
+      ]}
+    ],
+    "synonyms": ["excellent", "great", "fine", "superb", "wonderful", "splendid"],
+    "antonyms": ["bad", "poor", "terrible", "awful"]
+  },
+  "big": {
+    "phonetic": "/bɪɡ/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Of considerable size, extent, or intensity.", "example": "A big house on the hill." }
+      ]}
+    ],
+    "synonyms": ["large", "huge", "enormous", "vast", "immense", "giant", "massive"],
+    "antonyms": ["small", "tiny", "little", "miniature"]
+  },
+  "fast": {
+    "phonetic": "/fɑːst/",
+    "entries": [
+      { "pos": "adjective", "definitions": [
+        { "text": "Moving or capable of moving at high speed.", "example": "A fast car." }
+      ]}
+    ],
+    "synonyms": ["quick", "swift", "rapid", "speedy"],
+    "antonyms": ["slow", "sluggish"]
+  }
+}

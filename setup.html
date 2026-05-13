@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Scribal Setup</title>
+  <link rel="stylesheet" href="fonts.css"/>
+  <link rel="stylesheet" href="setup.css"/>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="brand">
+        <img src="icons/logo-mark-dark.png" class="brand-mark" alt=""/>
+        <div>
+          <div class="logo">Scrib<span>al</span></div>
+          <div class="tagline">Privacy First Spelling Extension</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Bring your own dictionary.</h1>
+      <p class="lead">
+        Scribal is modular. Upload any word list or dictionary file and you're set.
+        Everything stays on your device — there are no network requests, ever.
+      </p>
+      <div class="privacy-badge">
+        <span class="lock">🔒</span>
+        <div>
+          <strong>Zero network access.</strong> Verify in <code>manifest.json</code> — no <code>host_permissions</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WORDLIST ── -->
+    <section class="setup-section">
+      <div class="section-head-row">
+        <div>
+          <div class="section-eyebrow">Step 1</div>
+          <h2 class="section-title">Upload a word list</h2>
+          <p class="section-sub">A plain-text file with one word per line. Used for spell checking.</p>
+        </div>
+        <div class="pack-status" id="status-wordlist">Not loaded</div>
+      </div>
+
+      <div class="dropzone" id="drop-wordlist">
+        <input type="file" id="file-wordlist" accept=".txt,.dic,text/plain" hidden>
+        <div class="dropzone-inner">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-text">
+            <strong>Drop a .txt or .dic file here</strong>
+            <span>or click to browse</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pack-progress hidden" id="progress-wordlist">
+        <div class="progress-row">
+          <span id="progress-wordlist-stage">Processing…</span>
+          <span id="progress-wordlist-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-wordlist-fill"></div></div>
+      </div>
+      <div class="pack-actions hidden" id="actions-wordlist">
+        <button class="btn-ghost" id="remove-wordlist">Remove word list</button>
+      </div>
+
+      <details class="suggestions-section">
+        <summary class="suggestions-summary">
+          <span>Need a word list? See suggested sources</span>
+          <span class="suggestions-arrow">▼</span>
+        </summary>
+        <div class="suggestions-body" id="catalog-wordlists"></div>
+      </details>
+    </section>
+
+    <!-- ── DICTIONARY ── -->
+    <section class="setup-section">
+      <div class="section-head-row">
+        <div>
+          <div class="section-eyebrow">Step 2 (optional)</div>
+          <h2 class="section-title">Upload a dictionary</h2>
+          <p class="section-sub">JSON file with definitions, synonyms, and antonyms.</p>
+        </div>
+        <div class="pack-status" id="status-dict">Not loaded</div>
+      </div>
+
+      <div class="dropzone" id="drop-dict">
+        <input type="file" id="file-dict" accept=".json,application/json" hidden>
+        <div class="dropzone-inner">
+          <div class="dropzone-icon">📚</div>
+          <div class="dropzone-text">
+            <strong>Drop a .json file here</strong>
+            <span>or click to browse</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pack-progress hidden" id="progress-dict">
+        <div class="progress-row">
+          <span id="progress-dict-stage">Processing…</span>
+          <span id="progress-dict-pct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-dict-fill"></div></div>
+      </div>
+      <div class="pack-actions hidden" id="actions-dict">
+        <button class="btn-ghost" id="remove-dict">Remove dictionary</button>
+      </div>
+
+      <details class="suggestions-section">
+        <summary class="suggestions-summary">
+          <span>Need a dictionary? See suggested sources</span>
+          <span class="suggestions-arrow">▼</span>
+        </summary>
+        <div class="suggestions-body" id="catalog-dictionaries"></div>
+      </details>
+    </section>
+
+    <!-- ── FORMAT REFERENCE (minimal, just JSON shape) ── -->
+    <section class="setup-section advanced-section">
+      <details class="advanced-details">
+        <summary class="advanced-summary">
+          <div>
+            <div class="section-eyebrow">Reference</div>
+            <h2 class="section-title">Scribal JSON format</h2>
+            <p class="section-sub">If you're building a custom dictionary file from scratch.</p>
+          </div>
+          <span class="advanced-arrow">▼</span>
+        </summary>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3 class="guide-title">Dictionary JSON shape</h3>
+            <p class="guide-desc">Each top-level key is a lowercased word. Per-source conversion scripts live in the "How to install" modal on each catalog card.</p>
+            <pre class="code-block">{
+  "hello": {
+    "phonetic": "/həˈloʊ/",
+    "entries": [{
+      "pos": "exclamation",
+      "definitions": [{
+        "text": "Used as a greeting.",
+        "example": "Hello there!"
+      }]
+    }],
+    "synonyms": ["hi", "greetings"],
+    "antonyms": ["goodbye"]
+  }
+}</pre>
+          </div>
+
+          <div class="guide-card">
+            <h3 class="guide-title">Word list format</h3>
+            <p class="guide-desc">Plain text, one word per line. Scribal auto-handles Hunspell <code>.dic</code> format (strips affix flags and count headers).</p>
+            <pre class="code-block"># Comment lines (start with #) are ignored
+# Hunspell flags after / are stripped:
+run/SDG
+phone
+please
+call
+# becomes:  run, phone, please, call</pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="cta">
+      <div class="cta-inner">
+        <div>
+          <div class="cta-title">All set?</div>
+          <div class="cta-sub">Pin Scribal to your toolbar. The inline checker activates on any editable field.</div>
+        </div>
+        <button id="close-tab-btn" class="btn-primary">Done</button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div>Scribal · Privacy First Spelling Extension</div>
+      <div class="footer-links">
+        <span>No telemetry</span> · <span>No analytics</span> · <span>No network access</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ─── INSTRUCTION MODAL ─── -->
+  <div id="instructions-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="setup.js" type="module"></script>
+</body>
+</html>

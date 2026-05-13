@@ -1,0 +1,8 @@
+/* fonts.css - Using system fonts only. No external font loading.
+   This preserves the privacy guarantee: zero network requests. */
+
+:root {
+  --font-display: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', 'Consolas', 'Courier New', monospace;
+}

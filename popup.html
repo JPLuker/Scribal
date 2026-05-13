@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Scribal</title>
+  <link rel="stylesheet" href="fonts.css"/>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+  <!-- ─── EMPTY (no data loaded) ─── -->
+  <div id="empty-screen" class="screen hidden">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-row">
+          <img src="icons/logo-mark.png" class="brand-mark" alt=""/>
+          <div>
+            <div class="logo">Scrib<span>al</span></div>
+            <div class="tagline">Privacy First Spelling Extension</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="empty-setup">
+      <img src="icons/logo-mark-dark.png" class="empty-setup-mark" alt=""/>
+      <h2 class="empty-setup-title">Welcome to Scribal</h2>
+      <p class="empty-setup-text">
+        Pick a word list to get started. Setup opens in a full tab so file
+        uploads don't get interrupted.
+      </p>
+      <button id="open-setup-btn" class="primary-btn">Open Setup</button>
+      <div class="empty-setup-note">
+        🔒 100% offline · No network access · Your data stays local
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MAIN APP ─── -->
+  <div id="app-screen" class="screen hidden">
+    <div class="header">
+      <div class="header-top">
+        <div class="brand-row">
+          <img src="icons/logo-mark.png" class="brand-mark" alt=""/>
+          <div>
+            <div class="logo">Scrib<span>al</span></div>
+            <div class="tagline">Privacy First Spelling</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <label class="toggle-switch" title="Enable inline spell check on pages">
+            <input type="checkbox" id="enabled-toggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <button id="settings-btn" class="icon-btn" title="Manage dictionaries">⚙</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="text" placeholder="Look up a word…" autocomplete="off" spellcheck="false"/>
+        <button id="search-btn" class="search-btn">Go</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="define">Define</div>
+      <div class="tab" data-tab="thesaurus">Thesaurus</div>
+      <div class="tab" data-tab="spellcheck">Spell Check</div>
+      <div class="tab" data-tab="personal">My Words</div>
+    </div>
+
+    <div class="content">
+      <div id="panel-define" class="panel">
+        <div id="define-empty" class="empty-state">
+          <div class="empty-icon">📖</div>
+          <div class="empty-text">Search for a word above to see its definition</div>
+        </div>
+        <div id="define-result" class="hidden"></div>
+      </div>
+
+      <div id="panel-thesaurus" class="panel hidden">
+        <div id="thesaurus-empty" class="empty-state">
+          <div class="empty-icon">🔀</div>
+          <div class="empty-text">Search for a word to see synonyms and antonyms</div>
+        </div>
+        <div id="thesaurus-result" class="hidden"></div>
+      </div>
+
+      <div id="panel-spellcheck" class="panel hidden">
+        <p class="spell-intro">Type or paste text. Click misspellings for suggestions.</p>
+        <textarea id="spell-textarea" class="spell-textarea" placeholder="Type or paste text here…"></textarea>
+        <div class="spell-actions">
+          <button id="spell-btn" class="primary-btn small">Check Spelling</button>
+          <button id="spell-clear" class="ghost-btn small">Clear</button>
+        </div>
+        <div id="spell-results"></div>
+      </div>
+
+      <div id="panel-personal" class="panel hidden">
+        <div class="prefs-section">
+          <div class="prefs-section-label">Preferences</div>
+          <label class="pref-row">
+            <div class="pref-row-text">
+              <div class="pref-row-title">"Did you mean?" prompts</div>
+              <div class="pref-row-desc">Show a large prominent suggestion when you click a misspelling.</div>
+            </div>
+            <label class="toggle-switch small">
+              <input type="checkbox" id="pref-didyoumean" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+          <label class="pref-row">
+            <div class="pref-row-text">
+              <div class="pref-row-title">Flag missing apostrophes</div>
+              <div class="pref-row-desc">Treat words like "cant" or "dont" as misspellings of "can't"/"don't".</div>
+            </div>
+            <label class="toggle-switch small">
+              <input type="checkbox" id="pref-contractions" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+        </div>
+
+        <div class="prefs-section-label">Personal dictionary</div>
+        <p class="spell-intro">Words you've added. These are treated as correctly spelled everywhere.</p>
+        <div id="personal-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
